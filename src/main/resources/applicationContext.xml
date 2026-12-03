@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean DAO -->
+    <bean id="mahasiswaDAO" class="dao.MahasiswaDAO"/>
+
+    <!-- Bean Target Service dengan Setter Injection -->
+    <bean id="mahasiswaServiceTarget" class="service.MahasiswaService">
+        <property name="mahasiswaDAO" ref="mahasiswaDAO"/>
+    </bean>
+
+    <!-- Bean Aspect Logging (Spring AOP) -->
+    <bean id="loggingAspect" class="aspect.LoggingAspect"/>
+
+    <!-- ProxyFactoryBean untuk mahasiswaService dengan LoggingAspect -->
+    <bean id="mahasiswaService" class="org.springframework.aop.framework.ProxyFactoryBean">
+        <property name="target" ref="mahasiswaServiceTarget"/>
+        <property name="proxyTargetClass" value="true"/>
+        <property name="interceptorNames">
+            <list>
+                <value>loggingAspect</value>
+            </list>
+        </property>
+    </bean>
+
+</beans>
